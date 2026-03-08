@@ -2,268 +2,306 @@
 
 > Duration: 2 weeks
 
-This sprint focused on designing the User Stories, User interface, Wiremap and Wireframe and all visual elements along with the first iteration of the database - a local host of a sqlite database.
+This sprint focused on designing the User Stories, User Interface, Wireframes and all visual elements, alongside the first full iteration of the database — including the relational schema, business rules, and a local SQLite setup.
 
-Apart from the start of the backend, no code was written since all team efforts where appointed to designing and making sure the User interface was carefully crafted along with the user's data handeling and storing.
+As expected for a Sprint 0, no feature code was written; all team efforts were directed towards carefully crafting the user interface and defining how user data is structured, handled and stored.
 
-For the next sprint, the team shall focus on designing the first essencial features, colaborating using the Issues table and making sure we maximize productivity through a dinamic and agile workflow. With this, we aim to implement some elements of this sprint in designing our first prototype.
+For the next sprint, the team will focus on implementing the first essential features, collaborating through the Issues board, and maintaining a dynamic agile workflow — with the goal of delivering a first working prototype.
 
 ## User Stories
 
-## Wiremap
-
-## Wireframe
+## Wireframes
 
 ## UI (Main Pages)
 
 ## Relational Schema
 
-```
+### USERS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| email | VARCHAR(255) | NOT NULL, UNIQUE |
+| username | VARCHAR(100) | NOT NULL, UNIQUE |
+| password_hash | TEXT | NOT NULL |
+| avatar_url | TEXT | nullable |
+| timezone | VARCHAR(50) | NOT NULL |
+| currency_code | CHAR(3) | NOT NULL |
+| created_at | TIMESTAMPTZ | NOT NULL |
+| updated_at | TIMESTAMPTZ | NOT NULL |
 
-USERS ( id [PK], email, username, password_hash, avatar_url,
-        timezone, currency_code, created_at, updated_at )
+### EMOTIONS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | SMALLINT | PK |
+| name | VARCHAR(50) | NOT NULL, UNIQUE |
+| category | ENUM | positive, negative, neutral |
+| polarity | SMALLINT | -5 to +5 |
+| energy | SMALLINT | 1 to 10 |
+| emoji | VARCHAR(10) | nullable |
+| color_hex | CHAR(7) | nullable |
+| description | TEXT | nullable |
 
-EMOTIONS ( id [PK], name, category, polarity, energy,
-           emoji, color_hex, description )
+### SPENDING_CATEGORIES
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | INT | PK |
+| parent_id | INT | FK → SPENDING_CATEGORIES.id, nullable |
+| user_id | UUID | FK → USERS.id, nullable |
+| name | VARCHAR(100) | NOT NULL |
+| icon | VARCHAR(10) | nullable |
+| color_hex | CHAR(7) | nullable |
+| is_system | BOOLEAN | NOT NULL |
 
-SPENDING_CATEGORIES ( id [PK], parent_id [FK → SPENDING_CATEGORIES.id],
-                      user_id [FK → USERS.id],
-                      name, icon, color_hex, is_system )
+### EMOTION_LOGS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| emotion_id | SMALLINT | FK → EMOTIONS.id, NOT NULL |
+| intensity | SMALLINT | 1 to 10 |
+| source | ENUM | manual, prompted |
+| context_note | TEXT | nullable |
+| logged_at | TIMESTAMPTZ | NOT NULL |
+| created_at | TIMESTAMPTZ | NOT NULL |
 
-EMOTION_LOGS ( id [PK], user_id [FK → USERS.id],
-               emotion_id [FK → EMOTIONS.id],
-               intensity, source, context_note,
-               logged_at, created_at )
+### TRANSACTIONS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| category_id | INT | FK → SPENDING_CATEGORIES.id, nullable |
+| emotion_log_id | UUID | FK → EMOTION_LOGS.id, nullable |
+| amount | NUMERIC(12,2) | NOT NULL |
+| currency_code | CHAR(3) | NOT NULL |
+| merchant_name | VARCHAR(200) | nullable |
+| note | TEXT | nullable |
+| type | ENUM | debit, credit |
+| is_impulse | BOOLEAN | nullable |
+| transacted_at | TIMESTAMPTZ | NOT NULL |
+| created_at | TIMESTAMPTZ | NOT NULL |
 
-TRANSACTIONS ( id [PK], user_id [FK → USERS.id],
-               category_id [FK → SPENDING_CATEGORIES.id],
-               emotion_log_id [FK → EMOTION_LOGS.id],
-               amount, currency_code, merchant_name, note,
-               type, is_impulse, transacted_at, created_at )
+### EMOTIONAL_PATTERNS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| emotion_id | SMALLINT | FK → EMOTIONS.id, NOT NULL |
+| category_id | INT | FK → SPENDING_CATEGORIES.id, nullable |
+| pattern_type | ENUM | time_based, trigger, cyclical |
+| avg_spend_amount | NUMERIC(10,2) | NOT NULL |
+| occurrence_count | INT | NOT NULL |
+| time_of_day | SMALLINT[] | nullable, JSON array |
+| days_of_week | SMALLINT[] | nullable, JSON array |
+| correlation_score | FLOAT | NOT NULL |
+| computed_at | TIMESTAMPTZ | NOT NULL |
+| valid_until | TIMESTAMPTZ | NOT NULL |
 
-EMOTIONAL_PATTERNS ( id [PK], user_id [FK → USERS.id],
-                     emotion_id [FK → EMOTIONS.id],
-                     category_id [FK → SPENDING_CATEGORIES.id],
-                     pattern_type, avg_spend_amount,
-                     occurrence_count, time_of_day, days_of_week,
-                     correlation_score, computed_at, valid_until )
+### INSIGHTS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| emotion_id | SMALLINT | FK → EMOTIONS.id, nullable |
+| category_id | INT | FK → SPENDING_CATEGORIES.id, nullable |
+| type | ENUM | pattern, warning, milestone, nudge |
+| title | VARCHAR(200) | NOT NULL |
+| body | TEXT | NOT NULL |
+| confidence | FLOAT | 0.0 to 1.0 |
+| data_window_days | SMALLINT | NOT NULL |
+| metadata | JSONB | NOT NULL |
+| seen_at | TIMESTAMPTZ | nullable |
+| dismissed_at | TIMESTAMPTZ | nullable |
+| generated_at | TIMESTAMPTZ | NOT NULL |
 
-INSIGHTS ( id [PK], user_id [FK → USERS.id],
-           emotion_id [FK → EMOTIONS.id],
-           category_id [FK → SPENDING_CATEGORIES.id],
-           type, title, body, confidence, data_window_days,
-           metadata, seen_at, dismissed_at, generated_at )
+### JOURNAL_ENTRIES
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| emotion_log_id | UUID | FK → EMOTION_LOGS.id, nullable |
+| transaction_id | UUID | FK → TRANSACTIONS.id, nullable |
+| title | VARCHAR(200) | nullable |
+| body | TEXT | NOT NULL |
+| prompt_used | TEXT | nullable |
+| is_private | BOOLEAN | NOT NULL, default TRUE |
+| created_at | TIMESTAMPTZ | NOT NULL |
+| updated_at | TIMESTAMPTZ | NOT NULL |
 
-JOURNAL_ENTRIES ( id [PK], user_id [FK → USERS.id],
-                  emotion_log_id [FK → EMOTION_LOGS.id],
-                  transaction_id [FK → TRANSACTIONS.id],
-                  title, body, prompt_used, is_private,
-                  created_at, updated_at )
+### INTERVENTIONS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| emotion_log_id | UUID | FK → EMOTION_LOGS.id, nullable |
+| transaction_id | UUID | FK → TRANSACTIONS.id, nullable |
+| type | ENUM | breathing, cooldown, journal_nudge, reflection |
+| trigger_context | JSONB | NOT NULL |
+| presented_at | TIMESTAMPTZ | NOT NULL |
+| outcome | ENUM | heeded, bypassed, ignored, pending |
+| cooldown_until | TIMESTAMPTZ | nullable |
+| responded_at | TIMESTAMPTZ | nullable |
 
-INTERVENTIONS ( id [PK], user_id [FK → USERS.id],
-                emotion_log_id [FK → EMOTION_LOGS.id],
-                transaction_id [FK → TRANSACTIONS.id],
-                type, trigger_context, presented_at, outcome,
-                cooldown_until, responded_at )
+### BUDGETS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL |
+| category_id | INT | FK → SPENDING_CATEGORIES.id, nullable |
+| name | VARCHAR(100) | NOT NULL |
+| amount_limit | NUMERIC(12,2) | NOT NULL |
+| period | ENUM | weekly, monthly, custom |
+| period_start | DATE | NOT NULL |
+| period_end | DATE | NOT NULL |
+| alert_threshold | SMALLINT | 1–100 (%) |
+| is_active | BOOLEAN | NOT NULL |
+| created_at | TIMESTAMPTZ | NOT NULL |
 
-BUDGETS ( id [PK], user_id [FK → USERS.id],
-          category_id [FK → SPENDING_CATEGORIES.id],
-          name, amount_limit, period, period_start, period_end,
-          alert_threshold, is_active, created_at )
+### USER_SETTINGS
+| Attribute | Type | Constraint |
+|-----------|------|------------|
+| id | UUID | PK |
+| user_id | UUID | FK → USERS.id, NOT NULL, UNIQUE |
+| emotion_check_freq | ENUM | per_transaction, daily, manual |
+| nudge_enabled | BOOLEAN | NOT NULL |
+| cooldown_minutes | SMALLINT | NOT NULL |
+| weekly_digest_on | BOOLEAN | NOT NULL |
+| notification_prefs | JSONB | NOT NULL |
+| theme | ENUM | light, dark, system |
+| updated_at | TIMESTAMPTZ | NOT NULL |
 
-USER_SETTINGS ( id [PK], user_id [FK → USERS.id],
-                emotion_check_freq, nudge_enabled,
-                cooldown_minutes, weekly_digest_on,
-                notification_prefs, theme, updated_at )
+---
 
+## Relationships
 
-----------------------------------------------------------------
-SUMMARY
-----------------------------------------------------------------
+| From | Cardinality | To | Description |
+|------|-------------|----|-------------|
+| USERS | 1:N | TRANSACTIONS | One user has many transactions |
+| USERS | 1:N | EMOTION_LOGS | One user has many emotion logs |
+| USERS | 1:N | BUDGETS | One user has many budgets |
+| USERS | 1:N | JOURNAL_ENTRIES | One user has many journal entries |
+| USERS | 1:N | INTERVENTIONS | One user has many interventions |
+| USERS | 1:N | SPENDING_CATEGORIES | One user has many custom categories |
+| USERS | 1:N | EMOTIONAL_PATTERNS | One user has many computed patterns |
+| USERS | 1:N | INSIGHTS | One user has many insights |
+| USERS | 1:1 | USER_SETTINGS | One user has exactly one settings record |
+| EMOTIONS | 1:N | EMOTION_LOGS | One emotion can be logged many times |
+| EMOTIONS | 1:N | EMOTIONAL_PATTERNS | One emotion can appear in many patterns |
+| EMOTIONS | 1:N | INSIGHTS | One emotion can relate to many insights |
+| SPENDING_CATEGORIES | self | SPENDING_CATEGORIES | Self-referencing parent → subcategory hierarchy |
+| SPENDING_CATEGORIES | 1:N | TRANSACTIONS | One category applied to many transactions |
+| SPENDING_CATEGORIES | 1:N | BUDGETS | One category can have many budgets |
+| SPENDING_CATEGORIES | 1:N | EMOTIONAL_PATTERNS | One category in many patterns |
+| SPENDING_CATEGORIES | 1:N | INSIGHTS | One category in many insights |
+| EMOTION_LOGS | 0..1:1 | TRANSACTIONS | An emotion log may link to one transaction |
+| EMOTION_LOGS | 1:N | JOURNAL_ENTRIES | An emotion log may have many journal entries |
+| EMOTION_LOGS | 1:N | INTERVENTIONS | An emotion log may trigger many interventions |
+| TRANSACTIONS | 1:N | JOURNAL_ENTRIES | A transaction may have many journal entries |
+| TRANSACTIONS | 1:N | INTERVENTIONS | A transaction may trigger many interventions |
 
-USERS ──< TRANSACTIONS             One user has many transactions
-USERS ──< EMOTION_LOGS             One user has many emotion logs
-USERS ──< BUDGETS                  One user has many budgets
-USERS ──< JOURNAL_ENTRIES          One user has many journal entries
-USERS ──< INTERVENTIONS            One user has many interventions
-USERS ──< SPENDING_CATEGORIES      One user has many custom categories
-USERS ──< EMOTIONAL_PATTERNS       One user has many computed patterns
-USERS ──< INSIGHTS                 One user has many insights
-USERS ──┤ USER_SETTINGS            One user has exactly one settings record
-
-EMOTIONS ──< EMOTION_LOGS          One emotion can be logged many times
-EMOTIONS ──< EMOTIONAL_PATTERNS    One emotion can appear in many patterns
-EMOTIONS ──< INSIGHTS              One emotion can relate to many insights
-
-SPENDING_CATEGORIES ──< SPENDING_CATEGORIES   Self-referencing hierarchy
-                                              (parent → subcategory)
-SPENDING_CATEGORIES ──< TRANSACTIONS
-SPENDING_CATEGORIES ──< BUDGETS
-SPENDING_CATEGORIES ──< EMOTIONAL_PATTERNS
-SPENDING_CATEGORIES ──< INSIGHTS
-
-EMOTION_LOGS ──o TRANSACTIONS      An emotion log may link to one transaction
-EMOTION_LOGS ──< JOURNAL_ENTRIES   An emotion log may have many journal entries
-EMOTION_LOGS ──< INTERVENTIONS     An emotion log may trigger many interventions
-
-TRANSACTIONS ──< JOURNAL_ENTRIES   A transaction may have many journal entries
-TRANSACTIONS ──< INTERVENTIONS     A transaction may trigger many interventions
-```
+---
 
 ## Business Rules
 
-```
-  --- USERS ---
+### USERS
+| Rule | Description |
+|------|-------------|
+| BR-U1 | Every user must have a unique email and a unique username |
+| BR-U2 | Passwords must be stored only as a hash; plaintext is never persisted |
+| BR-U3 | currency_code must be exactly 3 characters (ISO 4217) |
+| BR-U4 | updated_at must be refreshed automatically on every update |
+| BR-U5 | Deleting a user cascades deletion to all owned records |
 
-  BR-U1   Every user must have a unique email and a unique username.
-  BR-U2   A user's password must be stored only as a hash; plaintext
-          is never persisted.
-  BR-U3   currency_code must be exactly 3 characters (ISO 4217).
-  BR-U4   updated_at must be refreshed automatically on every update.
-  BR-U5   Deleting a user cascades deletion to all owned records
-          (transactions, emotion logs, budgets, journal entries,
-          interventions, custom categories, patterns, insights,
-          and user settings).
+### EMOTIONS
+| Rule | Description |
+|------|-------------|
+| BR-E1 | Emotions are global reference data and cannot be deleted if referenced by existing logs or patterns |
+| BR-E2 | polarity must be an integer between -5 and +5 inclusive |
+| BR-E3 | energy must be an integer between 1 and 10 inclusive |
+| BR-E4 | category must be one of: positive, negative, neutral |
 
+### SPENDING_CATEGORIES
+| Rule | Description |
+|------|-------------|
+| BR-SC1 | is_system = TRUE categories are global defaults with no user_id |
+| BR-SC2 | Custom categories (is_system = FALSE) must have a user_id |
+| BR-SC3 | parent_id forms a two-level hierarchy; circular references are forbidden |
+| BR-SC4 | Deleting a parent sets child parent_id to NULL |
 
-  --- EMOTIONS ---
+### EMOTION_LOGS
+| Rule | Description |
+|------|-------------|
+| BR-EL1 | Every emotion log must reference a valid user and a valid emotion |
+| BR-EL2 | intensity must be an integer between 1 and 10 inclusive |
+| BR-EL3 | source must be one of: manual (user-initiated) or prompted (app-triggered) |
+| BR-EL4 | An emotion log may optionally link to one transaction; not required |
 
-  BR-E1   Emotions are global reference data; they are not owned
-          by any user and cannot be deleted if referenced by
-          existing emotion logs or patterns.
-  BR-E2   polarity must be an integer between -5 and +5 inclusive.
-  BR-E3   energy must be an integer between 1 and 10 inclusive.
-  BR-E4   category must be one of: positive, negative, neutral.
+### TRANSACTIONS
+| Rule | Description |
+|------|-------------|
+| BR-T1 | Every transaction must belong to a user |
+| BR-T2 | amount must be positive; flow direction is determined by type |
+| BR-T3 | type must be one of: debit, credit |
+| BR-T4 | currency_code must be exactly 3 characters (ISO 4217) |
+| BR-T5 | is_impulse is nullable; set only when explicitly classified |
+| BR-T6 | transacted_at reflects real-world time, may differ from created_at |
+| BR-T7 | Deleting a transaction sets related FKs to NULL (no cascade delete) |
 
+### EMOTIONAL_PATTERNS
+| Rule | Description |
+|------|-------------|
+| BR-EP1 | Patterns are system-computed and must never be manually inserted |
+| BR-EP2 | Expired patterns (past valid_until) must not be used for insights or nudges |
+| BR-EP3 | correlation_score represents emotion-to-spending strength (0.0 to 1.0) |
+| BR-EP4 | time_of_day and days_of_week are optional JSON arrays |
 
-  --- SPENDING CATEGORIES ---
+### INSIGHTS
+| Rule | Description |
+|------|-------------|
+| BR-I1 | Insights are system-generated and must not be manually created |
+| BR-I2 | type must be one of: pattern, warning, milestone, nudge |
+| BR-I3 | confidence is a float between 0.0 and 1.0 |
+| BR-I4 | An insight may only be dismissed once; dismissed_at cannot be un-set |
+| BR-I5 | seen_at is set on first view and must not be updated again |
+| BR-I6 | metadata must always be valid JSON |
 
-  BR-SC1  A category with is_system = TRUE is a global default
-          (e.g. Rent, Transport) and is not owned by any user
-          (user_id is NULL).
-  BR-SC2  Custom categories (is_system = FALSE) must have a
-          user_id and belong exclusively to that user.
-  BR-SC3  A category may optionally have a parent_id to form a
-          two-level hierarchy (e.g. Food → Restaurants).
-          Circular references are forbidden at the application layer.
-  BR-SC4  Deleting a parent category sets child parent_id to NULL
-          (orphans become top-level categories).
+### JOURNAL_ENTRIES
+| Rule | Description |
+|------|-------------|
+| BR-J1 | Every journal entry must belong to a user |
+| BR-J2 | body is mandatory; title is optional |
+| BR-J3 | May optionally link to an emotion log, a transaction, or both |
+| BR-J4 | is_private defaults to TRUE; private entries must never be exposed to other users |
+| BR-J5 | updated_at must be refreshed automatically on every update |
 
+### INTERVENTIONS
+| Rule | Description |
+|------|-------------|
+| BR-IV1 | Every intervention must belong to a user |
+| BR-IV2 | type must be one of: breathing, cooldown, journal_nudge, reflection |
+| BR-IV3 | outcome defaults to pending and transitions only once to: heeded, bypassed, or ignored |
+| BR-IV4 | responded_at must be set when outcome changes from pending |
+| BR-IV5 | cooldown_until blocks new interventions of the same type; enforced at app layer |
+| BR-IV6 | May optionally reference the emotion log and/or transaction that triggered it |
 
-  --- EMOTION LOGS ---
+### BUDGETS
+| Rule | Description |
+|------|-------------|
+| BR-B1 | Every budget must belong to a user |
+| BR-B2 | period must be one of: weekly, monthly, custom; dates must align with cadence |
+| BR-B3 | period_end must be strictly after period_start |
+| BR-B4 | alert_threshold (1–100%) triggers a notification when spending reaches that % of amount_limit |
+| BR-B5 | Only budgets where is_active = TRUE are used in alert calculations |
+| BR-B6 | A budget may target all spending (category_id NULL) or a specific category |
 
-  BR-EL1  Every emotion log must reference a valid user and a
-          valid emotion.
-  BR-EL2  intensity must be an integer between 1 and 10 inclusive.
-  BR-EL3  source must be one of: manual, prompted.
-            - manual:   user initiated the log themselves.
-            - prompted: app triggered a check-in (e.g. post-transaction).
-  BR-EL4  An emotion log may optionally be linked to one transaction,
-          but a transaction does not require an emotion log.
-
-
-  --- TRANSACTIONS ---
-
-  BR-T1   Every transaction must belong to a user.
-  BR-T2   amount must be a positive value; the direction of money
-          flow is determined by type (debit or credit).
-  BR-T3   type must be one of: debit, credit.
-  BR-T4   currency_code must be exactly 3 characters (ISO 4217).
-  BR-T5   is_impulse is nullable; it is set when the user or the
-          system explicitly classifies the transaction.
-  BR-T6   transacted_at records the real-world time of the
-          transaction, which may differ from created_at
-          (the time of data entry).
-  BR-T7   Deleting a transaction sets related emotion_log_id,
-          journal_entry.transaction_id, and
-          intervention.transaction_id to NULL (no cascade delete).
-
-
-  --- EMOTIONAL PATTERNS ---
-
-  BR-EP1  Patterns are system-computed and must never be manually
-          inserted by the user.
-  BR-EP2  Each pattern has a valid_until timestamp; expired patterns
-          must not be used for active insights or nudges.
-  BR-EP3  correlation_score represents the statistical strength of
-          the emotion-to-spending relationship (0.0 to 1.0).
-  BR-EP4  time_of_day and days_of_week are stored as JSON arrays
-          and are optional (e.g. [9, 14, 21] for hours,
-          [1, 3, 5] for weekday numbers).
-
-
-  --- INSIGHTS ---
-
-  BR-I1   Insights are system-generated and must not be manually
-          created by users.
-  BR-I2   type must be one of: pattern, warning, milestone, nudge.
-  BR-I3   confidence is a float between 0.0 and 1.0 representing
-          how strongly the data supports the insight.
-  BR-I4   An insight may only be dismissed once; dismissed_at
-          cannot be un-set.
-  BR-I5   seen_at is set the first time the user views the insight
-          and must not be updated again after that.
-  BR-I6   metadata stores supplementary JSON for analytical or
-          ML purposes and must always be valid JSON.
-
-
-  --- JOURNAL ENTRIES ---
-
-  BR-J1   Every journal entry must belong to a user.
-  BR-J2   body is mandatory; title is optional.
-  BR-J3   A journal entry may optionally link to an emotion log,
-          a transaction, or both — but neither is required.
-  BR-J4   is_private defaults to TRUE; private entries must never
-          be exposed to other users or included in shared reports.
-  BR-J5   updated_at must be refreshed automatically on every update.
-
-
-  --- INTERVENTIONS ---
-
-  BR-IV1  Every intervention must belong to a user.
-  BR-IV2  type must be one of: breathing, cooldown, journal_nudge,
-          reflection.
-  BR-IV3  outcome defaults to pending and must transition to one of:
-          heeded, bypassed, ignored — only once.
-  BR-IV4  responded_at must be set at the same time outcome changes
-          from pending.
-  BR-IV5  cooldown_until, when set, defines a period during which
-          no new intervention of the same type should be presented
-          to the user. The app layer is responsible for enforcing this.
-  BR-IV6  An intervention may optionally reference the emotion log
-          and/or transaction that triggered it.
-
-
-  --- BUDGETS ---
-
-  BR-B1   Every budget must belong to a user.
-  BR-B2   period must be one of: weekly, monthly, custom.
-          For weekly and monthly, period_start and period_end
-          must align with the chosen cadence.
-  BR-B3   period_end must be strictly after period_start.
-  BR-B4   alert_threshold is a percentage (1–100). When cumulative
-          spending in the budget's category reaches this percentage
-          of amount_limit, the user must be notified.
-  BR-B5   Only budgets where is_active = TRUE are considered for
-          alert calculations.
-  BR-B6   A budget may target all spending (category_id NULL) or
-          a specific spending category.
-
-
-  --- USER SETTINGS ---
-
-  BR-US1  Every user must have exactly one USER_SETTINGS record,
-          created automatically at registration.
-  BR-US2  emotion_check_freq must be one of: per_transaction,
-          daily, manual.
-  BR-US3  cooldown_minutes defines the minimum gap (in minutes)
-          between consecutive intervention prompts.
-  BR-US4  notification_prefs stores channel-specific preferences
-          as JSON and must always be valid JSON.
-  BR-US5  theme must be one of: light, dark, system.
-  BR-US6  updated_at must be refreshed automatically on every update.
-
-```
+### USER_SETTINGS
+| Rule | Description |
+|------|-------------|
+| BR-US1 | Every user must have exactly one USER_SETTINGS record, created at registration |
+| BR-US2 | emotion_check_freq must be one of: per_transaction, daily, manual |
+| BR-US3 | cooldown_minutes defines the minimum gap between consecutive intervention prompts |
+| BR-US4 | notification_prefs must always be valid JSON |
+| BR-US5 | theme must be one of: light, dark, system |
+| BR-US6 | updated_at must be refreshed automatically on every update |
 
 ## UML 
 
