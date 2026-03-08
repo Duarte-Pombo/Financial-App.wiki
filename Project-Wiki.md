@@ -17,7 +17,7 @@
 
 * Camila XXXX, upXXXX@up.pt
 * Duarte Martins, up202304549@up.pt | duartepombomartins@gmail.com
-* Linhares XXXX, upXXXX@up.pt
+* Guilherme Linhares, up202307295@up.pt
 * João XXXX, upXXXX@up.pt
 
 
