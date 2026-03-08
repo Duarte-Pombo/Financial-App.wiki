@@ -10,6 +10,108 @@ For the next sprint, the team will focus on implementing the first essential fea
 
 ## User Stories
 
+(includes business rules technical requirements)
+
+### Actor: Visitor 
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US001 | Sign-In | High | As a Visitor, I want to log into my account so that I can access my personalized financial and emotional data. | 
+| US002 | Sign-Up | High | As a Visitor, I want to create an account so that I can access the application's financial and emotional tracking features. | 
+
+### Actor: Registered User 
+
+*Account Management*
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US101 | Log Out | High | As a Registered User, I want to be able to log out of my account so that my personal financial and emotional data remains secure. | 
+| US102 | Delete Account | Medium | As a Registered User, I want to be able to delete my account so that all my personal data and purchase history are permanently removed from the system. | 
+| US103 | Edit Profile | Medium | As a Registered User, I want to be able to edit my account so that I can change my name, password, profile picture and email. |
+
+---
+
+*Expense Management* 
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US201 | View Recent Expenses | High | As a Registered User, I want to see my most recent expenses on the Home Page so that I can quickly review my latest purchases. | 
+| US202 | View Expense Details | High | As a Registered User, I want to be able to review the details of my expenses (amount, date, category, emotion, location, notes) so that I can understand the full context of that purchase. |
+| US203 | Log a New Expense | High | As a Registered User, I want to add a new expense quickly so that I can track my financial activity with ease. | 
+| US204 | Edit an Expense | High | As a Registered User, I want to edit any expenses made in the last 3 days so that I can keep my information as truthful as possible. | 
+| US205 | Delete an Expense | High | As a Registered User, I want to delete any expenses that I made by accident. | 
+| US206 | Mark an expense as refunded | Low | As a Registered User, I want to mark an expense as refunded so that I can keep an accurate record of purchases that were returned. | 
+| US207 | View Dominant Emotion of the Day | Medium | As a Registered User, I want to quickly see what my dominant emotion of the current day is, so that I can reflect on how I've been feeling while spending. | 
+| US208 | Search Expense | Low | As a Registered User, I want to filter my expenses by category, emotion, and date range so that I can quickly find and analyze specific purchases. |
+
+**Acceptance criteria worth adding:**
+- Filters can be applied individually or in combination
+- Date range filter allows selecting a start and end date
+- Results update dynamically as filters are changed
+- User can clear all filters to return to the full expense list
+
+ ---
+*Emotional Heatmap & Calendar*
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US301 | Access Emotional Heatmap | High | As a Registered User, I want to see a visual heatmap of my expenses and emotions over time so that I can easily identify behavioral trends. | 
+| US302 | View Daily Expenses from Heatmap | High | As a Registered User, I want to select a date on the heatmap so that I can see the purchases and emotions recorded on that day. | 
+| US303 | Switch to Calender View | Medium | As a Registered User, I want to switch between weekly and monthly calendar views so that I can analyze my spending patterns at different time scales. | 
+
+---
+
+*Summaries and Insights* 
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US401 | View Weekly Spending Summary | High | As a Registered User, I want to see a weekly summary of my spending so that I understand my recent financial behavior. | 
+| US402 | View Monthly Spending Summary | High | As a Registered User, I want to see a monthly summary of my expenses so that I can analyze long-term patterns. | 
+| US403 | View Top Spending Category | Medium | As a Registered User, I want to see which category I spend the most on so that I can understand my spending habits. |
+| US404 | View Top Emotion | Medium | As a Registered User, I want to see what my dominant emotion of the week and month was so that I can understand my emotional patterns over my spending habits. | 
+| US405 | View Emotional Spending Patterns | Medium | As a Registered User, I want to see patterns between my emotions and spending categories so that I can better understand the relationship between my mood and financial decisions. | 
+
+---
+
+*Reflective Notifications* 
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US501 | Receive Reflective Prompt | Medium | As a Registered User, I want to receive reflective prompts about my spending so that I can better understand the emotions behind my purchases. | 
+| US502 | Receive Positive Reinforcement | Medium | As a Registered User, I want to receive positive feedback when I manage my spending well so that I feel encouraged to maintain healthy financial habits. | 
+
+**Acceptance criteria worth adding:**
+- Prompts can be triggered after logging an expense with a negative emotion, at end of day, or when a repeated emotional spending pattern is detected
+- The prompt should be non-intrusive and dismissible
+- Positive reinforcement can trigger when staying under a spending limit, logging consistently, or spending less than the previous week
+- Feedback should feel personal and encouraging, not generic
+
+---
+
+*Budget Tracking* 
+
+| Identifier | Name | Priority | Description | 
+| ---------- | ---- | -------- | ----------- |
+| US601 | Set Spending Limit | Low | As a Registered User, I want to set a spending limit so that I can monitor whether I am exceeding my planned budget. | 
+
+**Acceptance criteria worth adding:**
+- User can set, edit, or remove the monthly limit at any time
+- A visual indicator shows current spending vs. the limit (e.g. a progress bar)
+- User is notified when they reach 80% and 100% of their limit
+
+---
+
+### Business Rules
+
+- **BR01**: Expenses can only be edited within 3 days after creation
+- **BR02**: Every expense must include an amount, category, and associated emotion.
+- **BR03**: Only authenticated users can access financial and emotional data.
+- **BR04**: Expense amount must be greater than zero.
+- **BR05**: Expenses can only be marked as refunded if less than 60 days have passed.
+- **BR06**: The dominant emotion of the day is determined by the most frequently associated emotion across all expenses logged on that day. In case of a tie, the most recently logged emotion is used.
+- **BR07**: Reflective prompts and positive reinforcement notifications must never appear simultaneously, positive reinforcement takes priority.
+- **BR08**: A user can only have one active global monthly spending limit at a time. Setting a new one replaces the previous one.
+
+
 ## Wireframes
 
 ## UI (Main Pages)
