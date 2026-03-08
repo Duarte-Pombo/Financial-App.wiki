@@ -1,1 +1,1 @@
-dadsaasd
+# Requirements Specification and DB Initialization
