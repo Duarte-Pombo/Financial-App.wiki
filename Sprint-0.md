@@ -267,7 +267,7 @@ TRANSACTIONS ──< INTERVENTIONS     A transaction may trigger many interventi
 
 ## UML 
 
-![UML](../../blob/main/db_schema/uml.png)
+![UML Diagram](https://raw.githubusercontent.com/Duarte-Pombo/Financial-App/main/db_schema/uml.png)
 
 ## Database Setup
 
