@@ -10,7 +10,7 @@
 
 ## Sprint Specifications
 
-* [Sprint 0: Requirements Specification and DB Initialization](/Requirements-Specification-and-DB-Initialization)
+* [Sprint 0: Requirements Specification and DB Initialization](/Sprint-0/Requirements-Specification-and-DB-Initialization)
 
 
 ## Team
