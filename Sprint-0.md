@@ -100,18 +100,6 @@ For the next sprint, the team will focus on implementing the first essential fea
 
 ---
 
-### Business Rules
-
-- **BR01**: Expenses can only be edited within 3 days after creation
-- **BR02**: Every expense must include an amount, category, and associated emotion.
-- **BR03**: Only authenticated users can access financial and emotional data.
-- **BR04**: Expense amount must be greater than zero.
-- **BR05**: Expenses can only be marked as refunded if less than 60 days have passed.
-- **BR06**: The dominant emotion of the day is determined by the most frequently associated emotion across all expenses logged on that day. In case of a tie, the most recently logged emotion is used.
-- **BR07**: Reflective prompts and positive reinforcement notifications must never appear simultaneously, positive reinforcement takes priority.
-- **BR08**: A user can only have one active global monthly spending limit at a time. Setting a new one replaces the previous one.
-
-
 ## Wireframes
 
 ## UI (Main Pages)
