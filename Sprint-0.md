@@ -8,96 +8,165 @@ As expected for a Sprint 0, no feature code was written; all team efforts were d
 
 For the next sprint, the team will focus on implementing the first essential features, collaborating through the Issues board, and maintaining a dynamic agile workflow — with the goal of delivering a first working prototype.
 
-## User Stories
-
-(includes business rules technical requirements)
-
-### Actor: Visitor 
-
-| Identifier | Name | Priority | Description | 
-| ---------- | ---- | -------- | ----------- |
-| US001 | Sign-In | High | As a Visitor, I want to log into my account so that I can access my personalized financial and emotional data. | 
-| US002 | Sign-Up | High | As a Visitor, I want to create an account so that I can access the application's financial and emotional tracking features. | 
-
-### Actor: Registered User 
-
-*Account Management*
-
-| Identifier | Name | Priority | Description | 
-| ---------- | ---- | -------- | ----------- |
-| US101 | Log Out | High | As a Registered User, I want to be able to log out of my account so that my personal financial and emotional data remains secure. | 
-| US102 | Delete Account | Medium | As a Registered User, I want to be able to delete my account so that all my personal data and purchase history are permanently removed from the system. | 
-| US103 | Edit Profile | Medium | As a Registered User, I want to be able to edit my account so that I can change my name, password, profile picture and email. |
-
+# A1 – Awared Project Presentation
+ 
+The *Awared* project proposes the development of a digital application that combines financial management with emotional awareness, addressing a gap identified in current personal finance tools. While existing financial applications focus primarily on numerical tracking and budgeting, they rarely consider the psychological and emotional factors that influence spending behavior. At the same time, applications dedicated to emotional tracking or journaling do not establish a connection between emotions and financial decisions. As a result, users lack tools that allow them to understand not only how much they spend, but also why they spend.
+ 
+*Awared* aims to bridge this gap by creating an integrated platform where financial data and emotional context coexist. The application allows users to record their expenses while associating them with emotional states or motivations at the moment of the purchase. By linking spending events with emotional inputs, the system enables users to identify patterns in their behavior, recognize triggers for impulsive consumption, and reflect on how emotions influence their financial decisions.
+ 
+Through clear visualizations, such as summaries and emotional spending patterns over time, the application helps transform raw financial data into meaningful insights. Rather than focusing exclusively on strict budgeting or restrictive alerts, *Awared* promotes a reflective and supportive approach to financial management. The goal is not only to improve expense tracking but also to foster self-awareness, encouraging users to develop a healthier and more balanced relationship with money.
+ 
 ---
-
-*Expense Management* 
-
-| Identifier | Name | Priority | Description | 
-| ---------- | ---- | -------- | ----------- |
-| US201 | View Recent Expenses | High | As a Registered User, I want to see my most recent expenses on the Home Page so that I can quickly review my latest purchases. | 
-| US202 | View Expense Details | High | As a Registered User, I want to be able to review the details of my expenses (amount, date, category, emotion, location, notes) so that I can understand the full context of that purchase. |
-| US203 | Log a New Expense | High | As a Registered User, I want to add a new expense quickly so that I can track my financial activity with ease. | 
-| US204 | Edit an Expense | High | As a Registered User, I want to edit any expenses made in the last 3 days so that I can keep my information as truthful as possible. | 
-| US205 | Delete an Expense | High | As a Registered User, I want to delete any expenses that I made by accident. | 
-| US206 | Mark an expense as refunded | Low | As a Registered User, I want to mark an expense as refunded so that I can keep an accurate record of purchases that were returned. | 
-| US207 | View Dominant Emotion of the Day | Medium | As a Registered User, I want to quickly see what my dominant emotion of the current day is, so that I can reflect on how I've been feeling while spending. | 
-| US208 | Search Expense | Low | As a Registered User, I want to filter my expenses by category, emotion, and date range so that I can quickly find and analyze specific purchases. |
-
-**Acceptance criteria worth adding:**
-- Filters can be applied individually or in combination
-- Date range filter allows selecting a start and end date
-- Results update dynamically as filters are changed
-- User can clear all filters to return to the full expense list
-
- ---
-*Emotional Heatmap & Calendar*
-
-| Identifier | Name | Priority | Description | 
-| ---------- | ---- | -------- | ----------- |
-| US301 | Access Emotional Heatmap | High | As a Registered User, I want to see a visual heatmap of my expenses and emotions over time so that I can easily identify behavioral trends. | 
-| US302 | View Daily Expenses from Heatmap | High | As a Registered User, I want to select a date on the heatmap so that I can see the purchases and emotions recorded on that day. | 
-| US303 | Switch to Calender View | Medium | As a Registered User, I want to switch between weekly and monthly calendar views so that I can analyze my spending patterns at different time scales. | 
-
+ 
+# 2. A2 - Actors and User Stories
+ 
+## 2.1. Actors
+ 
+| Identifier | Description |
+| ---------- | ----------- |
+| Registered User | Authenticated user who can access the full functionality of *Awared*, including logging expenses and exploring emotional insights. |
+| Visitor | Unauthenticated user who can register or sign-in to the system. |
+| Admin | Reserved for future use. Will be responsible for user management and system moderation functions. |
+ 
 ---
-
-*Summaries and Insights* 
-
-| Identifier | Name | Priority | Description | 
+ 
+## 2.2. User Stories
+ 
+### Actor: Visitor
+ 
+| Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US401 | View Weekly Spending Summary | High | As a Registered User, I want to see a weekly summary of my spending so that I understand my recent financial behavior. | 
-| US402 | View Monthly Spending Summary | High | As a Registered User, I want to see a monthly summary of my expenses so that I can analyze long-term patterns. | 
-| US403 | View Top Spending Category | Medium | As a Registered User, I want to see which category I spend the most on so that I can understand my spending habits. |
-| US404 | View Top Emotion | Medium | As a Registered User, I want to see what my dominant emotion of the week and month was so that I can understand my emotional patterns over my spending habits. | 
-| US405 | View Emotional Spending Patterns | Medium | As a Registered User, I want to see patterns between my emotions and spending categories so that I can better understand the relationship between my mood and financial decisions. | 
-
+| US001 | Sign-In | High | As a *Visitor*, I want to log into my account so that I can access my personalized financial and emotional data. |
+| US002 | Sign-Up | High | As a *Visitor*, I want to create an account so that I can access the application's financial and emotional tracking features. |
+| US003 | View About Page | Low | As a *Visitor*, I want to access an about page so that I can understand what Awared is and what it offers before creating an account. |
+| US004 | Recover Password | Medium | As a *Visitor*, I want to recover my password so that I can regain access to my account if I forget my credentials. |
+ 
 ---
-
-*Reflective Notifications* 
-| Identifier | Name | Priority | Description | 
+ 
+### Actor: Registered User
+ 
+#### Account Management
+ 
+| Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US501 | Receive Reflective Prompt | Medium | As a Registered User, I want to receive reflective prompts about my spending so that I can better understand the emotions behind my purchases. | 
-| US502 | Receive Positive Reinforcement | Medium | As a Registered User, I want to receive positive feedback when I manage my spending well so that I feel encouraged to maintain healthy financial habits. | 
-
-**Acceptance criteria worth adding:**
-- Prompts can be triggered after logging an expense with a negative emotion, at end of day, or when a repeated emotional spending pattern is detected
-- The prompt should be non-intrusive and dismissible
-- Positive reinforcement can trigger when staying under a spending limit, logging consistently, or spending less than the previous week
-- Feedback should feel personal and encouraging, not generic
-
+| US101 | Log Out | High | As a *Registered User*, I want to be able to log out of my account so that my personal financial and emotional data remains secure. |
+| US102 | Delete Account | Medium | As a *Registered User*, I want to be able to delete my account so that all my personal data and purchase history are permanently removed from the system. |
+| US103 | Edit Profile | Medium | As a *Registered User*, I want to be able to edit my account so that I can change my name, password, profile picture and email. |
+| US104 | Contextual Help | Low | As a *Registered User*, I want to access contextual help hints within the app so that I can understand how to use features without leaving the current page. |
+ 
 ---
-
-*Budget Tracking* 
-
-| Identifier | Name | Priority | Description | 
+ 
+#### Expense Management
+ 
+| Identifier | Name | Priority | Description |
 | ---------- | ---- | -------- | ----------- |
-| US601 | Set Spending Limit | Low | As a Registered User, I want to set a spending limit so that I can monitor whether I am exceeding my planned budget. | 
-
-**Acceptance criteria worth adding:**
-- User can set, edit, or remove the monthly limit at any time
-- A visual indicator shows current spending vs. the limit (e.g. a progress bar)
-- User is notified when they reach 80% and 100% of their limit
-
+| US201 | View Recent Expenses | High | As a *Registered User*, I want to see my most recent expenses on the Home Page so that I can quickly review my latest purchases. |
+| US202 | View Expense Details | High | As a *Registered User*, I want to be able to review the details of my expenses (amount, date, category, emotion, location, notes) so that I can understand the full context of that purchase. |
+| US203 | Log a New Expense | High | As a *Registered User*, I want to add a new expense quickly by entering its details so that I can track my financial activity with ease and with full emotional and contextual information. |
+| US204 | Edit an Expense | High | As a *Registered User*, I want to edit any expenses made in the last 3 days so that I can keep my information as truthful as possible. |
+| US205 | Delete an Expense | High | As a *Registered User*, I want to delete any expenses that I made by accident. |
+| US206 | Mark an Expense as Refunded | Low | As a *Registered User*, I want to mark an expense as refunded so that I can keep an accurate record of purchases that were returned. |
+| US207 | View Dominant Emotion of the Day | Medium | As a *Registered User*, I want to quickly see what my dominant emotion of the current day is, so that I can reflect on how I've been feeling while spending. |
+| US208 | Manage Emotion List | Medium | As a *Registered User*, I want to add or remove emotions from my personal list so that I can tailor the emotion options to better reflect how I actually feel. |
+| US209 | Search Expense | Low | As a *Registered User*, I want to filter my expenses by category, emotion, and date range so that I can quickly find and analyze specific purchases. |
+ 
+---
+ 
+#### Emotional Heatmap & Calendar
+ 
+| Identifier | Name | Priority | Description |
+| ---------- | ---- | -------- | ----------- |
+| US301 | Access Emotional Heatmap | High | As a *Registered User*, I want to see a visual heatmap of my expenses and emotions over time so that I can easily identify behavioral trends. |
+| US302 | View Daily Expenses from Heatmap | High | As a *Registered User*, I want to select a date on the heatmap so that I can see the purchases and emotions recorded on that day. |
+| US303 | Switch to Calendar View | Medium | As a *Registered User*, I want to switch between weekly and monthly calendar views so that I can analyze my spending patterns at different time scales. |
+ 
+---
+ 
+#### Summaries & Insights
+ 
+| Identifier | Name | Priority | Description |
+| ---------- | ---- | -------- | ----------- |
+| US401 | View Weekly Spending Summary | High | As a *Registered User*, I want to see a weekly summary of my spending so that I understand my recent financial behavior. |
+| US402 | View Monthly Spending Summary | High | As a *Registered User*, I want to see a monthly summary of my expenses so that I can analyze long-term patterns. |
+| US403 | View Top Spending Category | Medium | As a *Registered User*, I want to see which category I spend the most on so that I can understand my spending habits. |
+| US404 | View Top Emotion | Medium | As a *Registered User*, I want to see my dominant emotion for the current week and month so that I can understand how my emotional state has influenced my spending over time. |
+| US405 | View Emotional Spending Patterns | Medium | As a *Registered User*, I want to see patterns between my emotions and spending categories so that I can better understand the relationship between my mood and financial decisions. |
+ 
+---
+ 
+#### Reflective Notifications
+ 
+| Identifier | Name | Priority | Description |
+| ---------- | ---- | -------- | ----------- |
+| US501 | Receive Reflective Prompt | High | As a *Registered User*, I want to receive reflective prompts about my spending so that I can better understand the emotions behind my purchases. |
+| US502 | Receive Positive Reinforcement | High | As a *Registered User*, I want to receive positive feedback when I manage my spending well so that I feel encouraged to maintain healthy financial habits. |
+| US503 | Manage Notification Preferences | Medium | As a *Registered User*, I want to individually enable or disable reflective prompts, positive reinforcement, and budget alert notifications so that I only receive the notifications that are useful to me. |
+| US504 | Receive Budget Alert | Medium | As a *Registered User*, I want to receive a notification when I reach 50%, 75% and 100% of my monthly spending limit so that I can adjust my spending before exceeding my budget. |
+ 
+---
+ 
+#### Budget Tracking
+ 
+| Identifier | Name | Priority | Description |
+| ---------- | ---- | -------- | ----------- |
+| US601 | Set Spending Limit | High | As a *Registered User*, I want to set a global monthly spending limit so that I can monitor whether I am exceeding my planned budget. |
+| US602 | Manage Spending Limit | Medium | As a *Registered User*, I want to edit or remove my monthly spending limit so that I can adjust my budget as my financial situation changes. |
+| US603 | View Spending Progress | Medium | As a *Registered User*, I want to see a progress bar showing my current spending against my monthly limit so that I can quickly understand how close I am to my budget. |
+ 
+---
+ 
+## 2.3. Supplementary Requirements
+ 
+### Business Rules
+ 
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| BR01 | Expense Edit Window | Expenses can only be edited within 3 days after creation. |
+| BR02 | Required Expense Fields | Every expense must include an amount, category, and associated emotion. |
+| BR03 | Authentication Required | Only authenticated users can access financial and emotional data. |
+| BR04 | Positive Amount | Expense amount must be greater than zero. |
+| BR05 | Refund Window | Expenses can only be marked as refunded if less than 60 days have passed, aligned with common retail return policy windows. |
+| BR06 | Dominant Emotion Calculation | The dominant emotion of the day is determined by the most frequently associated emotion across all expenses logged on that day. In case of a tie, the most recently logged emotion is used. |
+| BR07 | Notification Priority | When multiple notification conditions are met simultaneously, positive reinforcement takes precedence over reflective prompts. Both types are never shown at the same time. |
+| BR08 | Single Spending Limit | A user can only have one active global monthly spending limit at a time. Setting a new one replaces the previous one. |
+| BR09 | Filter Combination | Expense filters can be applied individually or in combination across category, emotion, and date range. Users can clear all active filters at any time to return to the full expense list. |
+| BR10 | Prompt Triggers | Reflective prompts can be triggered after logging an expense with a negative emotion, at the end of day, or when a repeated emotional spending pattern is detected. |
+| BR11 | Reinforcement Triggers | Positive reinforcement can trigger when a user stays under their spending limit, logs expenses consistently, or spends less than the previous week. |
+| BR12 | Emotion Input Method | Emotions are selected from a predefined list when logging an expense. A free text note can optionally be added to provide additional emotional context. |
+| BR13 | Default Emotions | The system provides a default set of emotions (e.g. Happy, Sad, Anxious, Excited, Neutral) available to all users upon registration. |
+| BR14 | Emotion List Minimum | Users can add custom emotions to their personal list or remove any emotion, except they cannot reduce their list below 2 emotions. |
+| BR15 | Amount Format | Expense amounts are entered as free text numerical values. Currency symbols are not enforced by the system. |
+| BR16 | Public Pages | The About page must be accessible without authentication. |
+| BR17 | Default Notifications | All notification types are enabled by default upon registration. |
+| BR18 | Optional Expense Fields | When logging an expense, date and time default to the current moment if not provided. Location and notes are optional and entered as free text. GPS-based auto-detection is reserved for future implementation. |
+| BR19 | Password Recovery | Password recovery is performed via a verification link sent to the user's registered email address. The link expires after 24 hours. |
+ 
+---
+ 
+### Technical Requirements
+ 
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| TR01 | Security | The system must protect all financial and emotional user data through authentication, encrypted storage, and secure communication. This is critical given the sensitive nature of personal financial and emotional data stored by *Awared*. |
+| TR02 | Performance | The system must respond to user interactions in under 2 seconds to ensure a smooth and frictionless expense logging experience. This is critical as users log expenses in the moment, immediately after a purchase. |
+| TR03 | Ethics/GDPR | The system must comply with GDPR principles. User data must not be collected, shared, or processed without explicit user consent. Users must be able to permanently delete all their data (see US102). This is critical as *Awared* handles sensitive personal and emotional data. |
+| TR04 | Availability | The system must be available at least 99% of the time in each 24-hour period to ensure users can log expenses at any moment. |
+| TR05 | Usability | The system must be simple and intuitive to use. *Awared* is designed for everyday use by a wide range of users, so minimizing friction when logging expenses is essential. |
+| TR06 | Accessibility | The system must be accessible to users with disabilities, following WCAG 2.1 guidelines, including sufficient color contrast and screen reader support. |
+| TR07 | Scalability | The system must handle growth in users and data volume without degradation in performance. |
+| TR08 | Robustness | The system must be prepared to handle runtime errors gracefully without crashing or losing user data. |
+| TR09 | Mobile Application | The system must be implemented as a native Android mobile application using React Native with SQLite as the local database. |
+ 
+---
+ 
+### Restrictions
+ 
+| Identifier | Name | Description |
+| ---------- | ---- | ----------- |
+| C01 | Deadline | The system must be fully functional and ready for submission by the end of the semester. |
+| C02 | Technology Stack | The application must be developed for Android using React Native. |
+| C03 | Database | The system must use SQLite as its local database. |
+ 
 ---
 
 ## Wireframes
