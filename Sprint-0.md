@@ -174,7 +174,7 @@ Through clear visualizations, such as summaries and emotional spending patterns 
  
 > The sitemap below illustrates the full navigation structure of *Awared*, showing how screens connect across both unauthenticated and authenticated flows.
  
-[Sitemap + Wireframes - Awared.pdf](https://github.com/user-attachments/files/25965271/Sitemap.%2B.Wireframes.-.Awared.pdf)
+![Sitemap](https://github.com/Duarte-Pombo/Financial-App/blob/main/images/Sitemap-Awared.jpg)
  
 ---
  
@@ -186,13 +186,13 @@ Through clear visualizations, such as summaries and emotional spending patterns 
  
 ### Sign Up
  
-[Sitemap + Wireframes - Awared-1.pdf](https://github.com/user-attachments/files/25965279/Sitemap.%2B.Wireframes.-.Awared-1.pdf)
+![SingIn](https://github.com/Duarte-Pombo/Financial-App/blob/main/images/SignIn-Awared.jpg)
  
 ---
  
 ### Home
  
-[Sitemap + Wireframes - Awared-2.pdf](https://github.com/user-attachments/files/25965282/Sitemap.%2B.Wireframes.-.Awared-2.pdf)
+![HomePage](https://github.com/Duarte-Pombo/Financial-App/blob/main/images/HomePage-Awared.jpg)
  
 ---
 
