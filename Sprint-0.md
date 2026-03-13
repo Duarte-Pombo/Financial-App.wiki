@@ -168,10 +168,33 @@ Through clear visualizations, such as summaries and emotional spending patterns 
 | C03 | Database | The system must use SQLite as its local database. |
  
 ---
-
-## Wireframes
-
-## UI (Main Pages)
+# A3 – User Interface
+ 
+## 3.1. Sitemap
+ 
+> The sitemap below illustrates the full navigation structure of *Awared*, showing how screens connect across both unauthenticated and authenticated flows.
+ 
+[Sitemap + Wireframes - Awared.pdf](https://github.com/user-attachments/files/25965271/Sitemap.%2B.Wireframes.-.Awared.pdf)
+ 
+---
+ 
+## 3.2. Wireframes
+ 
+> The following wireframes represent the key screens of the *Awared* application. They serve as a visual reference for the layout and structure of the user interface.
+ 
+---
+ 
+### Sign Up
+ 
+[Sitemap + Wireframes - Awared-1.pdf](https://github.com/user-attachments/files/25965279/Sitemap.%2B.Wireframes.-.Awared-1.pdf)
+ 
+---
+ 
+### Home
+ 
+[Sitemap + Wireframes - Awared-2.pdf](https://github.com/user-attachments/files/25965282/Sitemap.%2B.Wireframes.-.Awared-2.pdf)
+ 
+---
 
 ## Relational Schema
 
